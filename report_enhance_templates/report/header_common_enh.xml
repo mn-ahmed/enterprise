@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="cust_external_layout_background" inherit_id="web.external_layout_boxed">
+            <xpath expr="//div" position="replace">
+                <div t-attf-class="o_company_#{company.id}_layout header" t-att-style="report_header_style">
+                     <img t-att-src="'/report_enhance_templates/static/src/img/header line.jpg'"
+                                             style="max-height: 50px;"/>
+                    <div class="row">
+
+                        <div class="col-4">
+                            <img t-if="request.env.company.logo"
+                                 t-att-src="image_data_uri(request.env.company.logo)"
+                                 style="max-height: 200px;max-width: 200px" alt="Logo"/>
+                        </div>
+<!--                        <div class="col-2">-->
+<!--&lt;!&ndash;                            <span t-esc="request.env.company.name"/>&ndash;&gt;-->
+<!--                        </div>-->
+                        <div class="col-8" align="right">
+                            <table style="width:100%">
+                                <tr style="adding:8px;height: 90px;width:100%">
+                                    <th>
+                                         <img t-att-src="'/report_enhance_templates/static/src/img/Company Name.jpg'"
+                                             style="max-height: 100px;"/>
+                                    </th>
+
+
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

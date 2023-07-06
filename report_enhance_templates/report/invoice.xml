@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_invoice_document_custom" inherit_id="account.report_invoice_document">
+
+            <xpath expr="//div[@id='qrcode']" position="after">
+                <div class="text-left">
+                    <img t-att-src="'/report_enhance_templates/static/src/img/SalesQR3.png'"
+                         style="max-height: 130px;"/>
+                </div>
+                <div class="watermark"
+                     style="position:absolute;opacity:1;font-size:3em;width:100%;text-align:center;z-index:1000;">
+                    <img t-att-src="'/report_enhance_templates/static/src/img/watermark.jpg'"/>
+                </div>
+                <div class="footer">
+                    <t t-if="o.move_type=='out_invoice'">
+                        <div class="row" style="font-size: 13px;text-align:center">
+                            <div class="col-4">
+                                <strong>Prepared By :</strong>
+                                <br/>
+                                <br/>
+                                <span>--------------------------------------</span>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Approved By :</strong>
+                                <br/>
+                                <br/>
+                                <span>--------------------------------------</span>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Received By :</strong>
+                                <br/>
+                                <br/>
+                                <span>--------------------------------------</span>
+                                <br/>
+                                <br/>
+                            </div>
+                        </div>
+
+                    </t>
+
+                    <div class="text-center">
+                        <img t-att-src="'/report_enhance_templates/static/src/img/footer.jpg'"
+                             style="max-height: 100px;"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//th[@name='th_description']" position="after">
+                <th name="th_barcode" class="text-left">
+                    <span>Barcode</span>
+                </th>
+            </xpath>
+            <xpath expr="//td[@name='account_invoice_line_name']" position="after">
+                <td class="text-left">
+                    <span t-field="line.product_id.barcode"/>
+                </td>
+            </xpath>
+        </template>
+    </data>
+</odoo>

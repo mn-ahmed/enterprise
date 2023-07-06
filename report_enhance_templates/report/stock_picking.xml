@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+
+        <template id="report_stock_picking_doc" inherit_id="stock.report_picking">
+            <xpath expr="//h1" position="replace">
+                <h1>
+                    Picking Operations
+                    <p>
+                        <h1 t-field="o.name" class="mt0 float-left"/>
+                    </p>
+                </h1>
+            </xpath>
+        </template>
+    </data>
+</odoo>

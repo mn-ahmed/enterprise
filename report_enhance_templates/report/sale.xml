@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="report_saleorder_document_custom" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//div[@id='total']" position="after">
+                <div class="footer">
+                    <div class="row" style="font-size: 13px;text-align:center">
+                        <div class="col-4">
+                            <strong>Salesman</strong>
+                            <br/>
+                             <br/>
+
+                            <span>---------------------------</span>
+                             <br/>
+                             <br/>
+                        </div>
+                        <div class="col-4">
+                        </div>
+                        <div class="col-4">
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <ul class="list-inline" style="border-bottom: 1px solid black;border-top: 1px solid black;">
+                            <li t-if="doc.company_id.phone" class="list-inline-item">
+                                <i class="fa fa-phone" role="img" aria-label="Phone" title="Phone"/>
+                                <span class="o_force_ltr" t-field="doc.company_id.phone"/>
+                            </li>
+                            <li t-if="doc.company_id.email" class="list-inline-item">
+                                <i class="fa fa-at" role="img" aria-label="Email" title="Email"/>
+                                <span t-field="doc.company_id.email"/>
+                            </li>
+                            <li t-if="doc.company_id.website" class="list-inline-item">
+                                <i class="fa fa-globe" role="img" aria-label="Website" title="Website"/>
+                                <span t-field="doc.company_id.website"/>
+                            </li>
+                            <li t-if="doc.company_id.vat" class="list-inline-item">
+                                <i class="fa fa-building-o" role="img" aria-label="Fiscal number"/>
+                                <t t-esc="doc.company_id.country_id.vat_label or 'Tax ID'"/>:
+                                <span t-field="doc.company_id.vat"/>
+                            </li>
+                            <li class="list-inline-item">
+                                <i class="fa fa-user" role="img" aria-label="Fiscal number"/>
+                                <span t-field="doc.env.user.name"/>
+                            </li>
+
+                            <li class="list-inline-item">
+                                <i class="fa-1x fa fa-clock-o" role="img" aria-label="Fiscal number"/>
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                            </li>
+                        </ul>
+                        <div t-field="doc.company_id.report_footer"/>
+                        <div t-if="report_type == 'pdf'" class="text-muted">
+                            Page:
+                            <span class="page"/>
+                            of
+                            <span class="topage"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//th[@name='th_description']" position="after">
+                <th name="th_barcode" class="text-center">Barcode</th>
+            </xpath>
+
+            <xpath expr="//td[@name='td_name']" position="after">
+                <td name="td_barcode">
+                    <span t-field="line.product_id.barcode"/>
+                </td>
+            </xpath>
+        </template>
+    </data>
+</odoo>

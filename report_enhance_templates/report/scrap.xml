@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- QWeb Reports -->
+        <!-- NAME & FILE_NAME should be the same -->
+        <report
+                id="scrap_printout_pdf"
+                model="stock.scrap"
+                report_type="qweb-pdf"
+                string="Stock Scrap"
+                name="alnader_enhance_templates.stock_scrap_template"
+                file="alnader_enhance_templates.stock_scrap_template"
+        />
+
+        <template id="stock_scrap_template">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="page">
+                            <div align="center">
+                                <h2>Stock Product Scrap</h2>
+                            </div>
+                            <br/>
+                            <br/>
+                            <div class="row" style="font-size: 20px;text-align:left">
+                                <div class="col-4">
+                                    <span t-esc="o.name"/>
+                                </div>
+                            </div>
+                            <br/>
+                            <br/>
+                            <div class="row" style="font-size: 13px;text-align:left">
+                                <div class="col-6">
+                                    Product :
+                                    <span t-esc="o.product_id.name"/>
+                                </div>
+                                <div class="col-3">
+                                    Source Location :
+                                    <span t-esc="o.location_id.name"/>
+                                </div>
+                                <div class="col-3">
+                                    Scrap Location :
+                                    <span t-esc="o.scrap_location_id.name"/>
+                                </div>
+                            </div>
+                            <br/>
+                            <br/>
+                            <div class="row" style="font-size: 13px;text-align:left">
+                                <div class="col-6">
+                                    Quantity :
+                                    <span t-esc="o.scrap_qty"/>
+                                </div>
+
+
+                                <div class="col-3">
+                                    Source Document :
+                                    <span t-esc="o.origin"/>
+                                </div>
+
+                                <div class="col-3">
+                                    Date :
+                                    <span t-esc="o.date_done"/>
+                                </div>
+                            </div>
+
+
+                            <hr></hr>
+                            <div class="footer">
+                                <div class="row" style="font-size: 13px;text-align:left">
+                                    <div class="col-4">
+                                        Store Keeper
+                                        <br/>
+                                         <br/>
+
+                                        <span>-------------------</span>
+                                        <br/>
+                                        <br/>
+                                    </div>
+
+
+                                    <div class="col-4">
+                                        Accounts
+                                        <br/>
+                                         <br/>
+                                        <span>-------------------</span>
+                                        <br/>
+                                        <br/>
+
+                                    </div>
+
+                                    <div class="col-4">
+                                        Financial Manager
+                                        <br/>
+                                         <br/>
+                                        <span>-------------------</span>
+                                        <br/>
+
+                                        <br/>
+
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <ul class="list-inline"
+                                        style="border-bottom: 1px solid black;border-top: 1px solid black;">
+                                        <li t-if="o.company_id.phone" class="list-inline-item">
+                                            <i class="fa fa-phone" role="img" aria-label="Phone" title="Phone"/>
+                                            <span class="o_force_ltr" t-field="o.company_id.phone"/>
+                                        </li>
+                                        <li t-if="o.company_id.email" class="list-inline-item">
+                                            <i class="fa fa-at" role="img" aria-label="Email" title="Email"/>
+                                            <span t-field="o.company_id.email"/>
+                                        </li>
+                                        <li t-if="o.company_id.website" class="list-inline-item">
+                                            <i class="fa fa-globe" role="img" aria-label="Website" title="Website"/>
+                                            <span t-field="o.company_id.website"/>
+                                        </li>
+                                        <li t-if="o.company_id.vat" class="list-inline-item">
+                                            <i class="fa fa-building-o" role="img" aria-label="Fiscal number"/>
+                                            <t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>:
+                                            <span t-field="o.company_id.vat"/>
+                                        </li>
+                                        <li class="list-inline-item">
+                                            <i class="fa fa-user" role="img" aria-label="Fiscal number"/>
+                                            <span t-field="o.env.user.name"/>
+                                        </li>
+
+                                        <li class="list-inline-item">
+                                            <i class="fa-1x fa fa-clock-o" role="img" aria-label="Fiscal number"/>
+                                            <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                        </li>
+                                    </ul>
+                                    <div t-field="o.company_id.report_footer"/>
+                                    <div t-if="report_type == 'pdf'" class="text-muted">
+                                        Page:
+                                        <span class="page"/>
+                                        of
+                                        <span class="topage"/>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>

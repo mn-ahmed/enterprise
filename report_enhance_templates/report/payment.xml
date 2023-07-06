@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="custom_report_payment_receipt_document" inherit_id="account.report_payment_receipt_document">
+            <xpath expr="//div[@t-if='o.payment_method_id']" position="replace">
+                <strong>Payment Method:</strong>
+                <span t-field="o.journal_id.name"/>
+            </xpath>
+            <xpath expr="//div[@class='row mb64']" position="replace">
+                <div class="row mb64">
+                    <div class="col-6" t-if="o.amount">
+                        <strong>Payment Amount:</strong>
+                        <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                        <br/>
+                        <strong>Memo:</strong>
+                        <span t-field="o.ref"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//h3" position="replace">
+                <t t-if="o.partner_type=='supplier'">
+                    <h3>
+                        <strong>Payment Voucher:
+                            <span t-field="o.name"/>
+                        </strong>
+                    </h3>
+                </t>
+                <t t-if="o.partner_type=='customer'">
+                    <h3>
+                        <strong>Payment Receipt:
+                            <span t-field="o.name"/>
+                        </strong>
+                    </h3>
+                </t>
+            </xpath>
+            <xpath expr="//table" position="after">
+                <div class="footer">
+                    <t t-if="o.payment_type=='inbound'">
+                        <!--                        <div t-attf-class="o_company_#{o.company_id.id}_layout footer o_background_footer">-->
+                        <div class="text-center">
+                            <div class="row" style="font-size: 13px;text-align:center">
+                                <div class="col-4">
+                                    <strong>Treasurer</strong>
+                                    <br/>
+                                    <br/>
+
+                                    <span>--------------------------------------</span>
+                                    <br/>
+                                    <br/>
+                                </div>
+                                <div class="col-4">
+                                    <strong>Accounts</strong>
+                                    <br/>
+                                    <br/>
+
+                                    <span>--------------------------------------</span>
+                                    <br/>
+                                    <br/>
+                                </div>
+
+                                <div class="col-4">
+                                    <strong>Financial Manager</strong>
+                                    <br/>
+                                    <br/>
+
+                                    <span>--------------------------------------</span>
+                                    <br/>
+                                    <br/>
+                                </div>
+                            </div>
+                        </div>
+                        <!--                        </div>-->
+                    </t>
+
+
+                    <t t-if="o.payment_type=='outbound'">
+                        <div class="row" style="font-size: 13px;text-align:center">
+                            <div class="col-3">
+                                <strong>Recipient</strong>
+                                <br/>
+                                <br/>
+                                <span>---------------------------</span>
+                                <br/>
+                                <br/>
+                            </div>
+
+                            <div class="col-3">
+                                <strong>Treasurer</strong>
+                                <br/>
+                                <br/>
+                                <span>---------------------------</span>
+                                <br/>
+                                <br/>
+
+                            </div>
+                            <div class="col-3">
+                                <strong>Accounts</strong>
+                                <br/>
+                                <br/>
+                                <span>---------------------------</span>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div class="col-3">
+                                <strong>Management</strong>
+                                <br/>
+                                <br/>
+                                <span>---------------------------</span>
+                                <br/>
+                                <br/>
+                            </div>
+
+                        </div>
+
+                    </t>
+                    <div class="text-center">
+                        <ul class="list-inline" style="border-bottom: 1px solid black;border-top: 1px solid black;">
+                            <li t-if="o.company_id.phone" class="list-inline-item">
+                                <i class="fa fa-phone" role="img" aria-label="Phone" title="Phone"/>
+                                <span class="o_force_ltr" t-field="o.company_id.phone"/>
+                            </li>
+                            <li t-if="o.company_id.email" class="list-inline-item">
+                                <i class="fa fa-at" role="img" aria-label="Email" title="Email"/>
+                                <span t-field="o.company_id.email"/>
+                            </li>
+                            <li t-if="o.company_id.website" class="list-inline-item">
+                                <i class="fa fa-globe" role="img" aria-label="Website" title="Website"/>
+                                <span t-field="o.company_id.website"/>
+                            </li>
+                            <li t-if="o.company_id.vat" class="list-inline-item">
+                                <i class="fa fa-building-o" role="img" aria-label="Fiscal number"/>
+                                <t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>:
+                                <span t-field="o.company_id.vat"/>
+                            </li>
+                            <li class="list-inline-item">
+                                <i class="fa fa-user" role="img" aria-label="Fiscal number"/>
+                                <span t-field="o.env.user.name"/>
+                            </li>
+
+                            <li class="list-inline-item">
+                                <i class="fa-1x fa fa-clock-o" role="img" aria-label="Fiscal number"/>
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                            </li>
+                        </ul>
+                        <div t-field="o.company_id.report_footer"/>
+                        <div t-if="report_type == 'pdf'" class="text-muted">
+                            Page:
+                            <span class="page"/>
+                            of
+                            <span class="topage"/>
+                        </div>
+                    </div>
+                </div>
+
+            </xpath>
+        </template>
+    </data>
+</odoo>
